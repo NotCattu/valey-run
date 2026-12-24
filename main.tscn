@@ -406,6 +406,10 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
 size = Vector2(200, 200)
 
+[sub_resource type="LabelSettings" id="LabelSettings_kek77"]
+font_size = 20
+font_color = Color(1, 0, 0.038866997, 1)
+
 [node name="Node2D" type="Node2D" unique_id=732804123]
 script = ExtResource("1_kek77")
 
@@ -421,3 +425,10 @@ frame_progress = 0.8348116
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=85119676]
 position = Vector2(100, 99)
 shape = SubResource("RectangleShape2D_ig7tw")
+
+[node name="Label" type="Label" parent="." unique_id=916625845]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Xodna mujii..
+"
+label_settings = SubResource("LabelSettings_kek77")

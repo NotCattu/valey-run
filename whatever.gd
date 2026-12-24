@@ -16,6 +16,7 @@ func _ready():
 	screen_size = Vector2(DisplayServer.screen_get_size())
 	animated_sprite.play("run")
 	area.input_event.connect(_on_area_input)
+	$Label.hide()
 	
 	
 func _physics_process(delta: float) -> void:
@@ -40,7 +41,7 @@ func _physics_process(delta: float) -> void:
 
 	DisplayServer.window_set_position(Vector2i(window_position))
 	if window_position.x <= 0 or window_position.x >= screen_size.x - window_size.x:  	    
-	 direction.x = -1
+		direction.x = -1
 	animated_sprite.flip_h = !animated_sprite.flip_h
 	maybe_idle()
 	$AnimatedSprite2D.flip_h = direction.x < 0
@@ -58,12 +59,17 @@ func maybe_idle():if randf() < 0.3:
 	
 func _on_area_input(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
-			is_dragging = true
-			var mouse_pos = Vector2(DisplayServer.mouse_get_position())
-			var win_pos = Vector2(DisplayServer.window_get_position())
-			drag_offset = mouse_pos - win_pos
-		else:
-			is_dragging = false
 			
+			$Label.text = "Xodna mujii.."
+			$Label.visible = true
+			if event.pressed:
+				is_dragging = true
+				$Label.show()
+				var mouse_pos = Vector2(DisplayServer.mouse_get_position())
+				var win_pos = Vector2(DisplayServer.window_get_position())
+				drag_offset = mouse_pos - win_pos
+			else:
+				is_dragging = false
+				$Label.hide()
+				
 		
