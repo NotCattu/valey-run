@@ -26,7 +26,12 @@ func _physics_process(delta: float) -> void:
 	if dead or hurt:
 		return
 	if is_dragging:
-		animated_sprite.play("fly")
+		var mouse_y = DisplayServer.mouse_get_position().y
+		if mouse_y < last_mouse_y:
+			animated_sprite.play("fly")
+		elif mouse_y > last_mouse_y:
+			animated_sprite.play("fall")
+		last_mouse_y = mouse_y
 	elif is_idling:
 		animated_sprite.play("Idle")
 	else:
@@ -107,6 +112,7 @@ func die_and_recover():
 var taps = 0
 var hurt = false
 var last_click = 0
+var last_mouse_y = 0
 
 func pet_clicked():
 	if dead:

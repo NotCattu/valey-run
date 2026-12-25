@@ -417,7 +417,8 @@ script = ExtResource("1_kek77")
 position = Vector2(89.00001, 104)
 scale = Vector2(0.8990001, 0.8790001)
 sprite_frames = SubResource("SpriteFrames_1vm84")
-animation = &"run"
+animation = &"fall"
+frame_progress = 0.49936295
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1805676781]
 
