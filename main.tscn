@@ -406,7 +406,10 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
 size = Vector2(200, 200)
 
+[sub_resource type="SystemFont" id="SystemFont_4c57u"]
+
 [sub_resource type="LabelSettings" id="LabelSettings_kek77"]
+font = SubResource("SystemFont_4c57u")
 font_size = 20
 font_color = Color(1, 0, 0.038866997, 1)
 
@@ -418,7 +421,7 @@ position = Vector2(89.00001, 104)
 scale = Vector2(0.8990001, 0.8790001)
 sprite_frames = SubResource("SpriteFrames_1vm84")
 animation = &"fall"
-frame_progress = 0.49936295
+frame_progress = 0.11856513
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1805676781]
 
@@ -429,6 +432,6 @@ shape = SubResource("RectangleShape2D_ig7tw")
 [node name="Label" type="Label" parent="." unique_id=916625845]
 offset_right = 40.0
 offset_bottom = 23.0
-text = "Xodna mujii..
+text = "Xodna yarr..
 "
 label_settings = SubResource("LabelSettings_kek77")

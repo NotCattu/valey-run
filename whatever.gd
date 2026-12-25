@@ -82,9 +82,15 @@ func maybe_idle():if randf() < 0.3:
 			#speed = 0
 	
 func _on_area_input(_viewport, event, _shape_idx):
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			animated_sprite.scale = (animated_sprite.scale * 1.1).clamp(Vector2(0.5, 0.5), Vector2(1.5, 1.5))
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			animated_sprite.scale = (animated_sprite.scale / 1.1).clamp(Vector2(0.5, 0.5), Vector2(1.5, 1.5))
+			
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 			
-			$Label.text = "Xodna mujii.."
+			$Label.text = "Xodna yarr.."
 			$Label.visible = true
 			if event.pressed:
 				is_dragging = true
