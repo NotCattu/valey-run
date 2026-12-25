@@ -10,7 +10,9 @@ var is_idling = false
 @onready var area = $Area2D
 var is_dragging = false
 var drag_offset = Vector2()
-
+var clicks = 0
+var dead = false
+var press_pos = Vector2i.ZERO
 
 func _ready():
 	screen_size = Vector2(DisplayServer.screen_get_size())
@@ -20,6 +22,8 @@ func _ready():
 	
 	
 func _physics_process(delta: float) -> void:
+	if dead:
+		return
 	if is_dragging:
 		var mouse_pos = Vector2(DisplayServer.mouse_get_position())
 		var new_win_pos = mouse_pos - drag_offset
@@ -36,18 +40,26 @@ func _physics_process(delta: float) -> void:
 	var window_position = Vector2(DisplayServer.window_get_position())
 	window_position += direction * speed * delta
 	print(window_position)
-	window_position.x = clamp(window_position.x, 0, screen_size.x - window_size.x)
-	window_position.y = clamp(window_position.y, 0, screen_size.y - window_size.y)
+	window_position.x = clamp(window_position.x, 0, screen_size.x - get_window().size.x)
+	window_position.y = clamp(window_position.y, 0, screen_size.y - get_window().size.y)
 
 	DisplayServer.window_set_position(Vector2i(window_position))
-	if window_position.x <= 0 or window_position.x >= screen_size.x - window_size.x:  	    
-		direction.x = -1
+	if window_position.x >= screen_size.x - get_window().size.x: direction.x = -1
+	if window_position.x <= 0: direction.x = 1
+	#print(window_position.x, " / ", screen_size.x - get_window().size.x, " / ", direction.x)
+	if window_position.x <= 0:
+		direction.x = 1
+		if window_position.x >= screen_size.x - get_window().size.x:
+			direction.y = -1
+			
 	animated_sprite.flip_h = !animated_sprite.flip_h
-	maybe_idle()
+	#maybe_idle()
 	$AnimatedSprite2D.flip_h = direction.x < 0
-	if window_position.y <= 0 or window_position.y >= screen_size.y - window_size.y:
-		direction.y= -1
-		maybe_idle()
+	if window_position.y <= 0:
+		direction.y= 1
+	if window_position.y >= screen_size.y - get_window().size.y:
+		direction.y = -1
+		#maybe_idle()
 	
 func maybe_idle():if randf() < 0.3:
 	is_idling = true
@@ -55,7 +67,7 @@ func maybe_idle():if randf() < 0.3:
 	var r = randi() % 3
 	if r == 0:
 			animated_sprite.play("Idle")
-			speed = 0
+			#speed = 0
 	
 func _on_area_input(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -64,6 +76,7 @@ func _on_area_input(_viewport, event, _shape_idx):
 			$Label.visible = true
 			if event.pressed:
 				is_dragging = true
+				press_pos = DisplayServer.mouse_get_position()
 				$Label.show()
 				var mouse_pos = Vector2(DisplayServer.mouse_get_position())
 				var win_pos = Vector2(DisplayServer.window_get_position())
@@ -71,5 +84,21 @@ func _on_area_input(_viewport, event, _shape_idx):
 			else:
 				is_dragging = false
 				$Label.hide()
+				if Vector2(DisplayServer.mouse_get_position() - press_pos).length() < 5:
+					clicks += 1
+					if clicks > 5 and not dead:
+						die_and_recover()
+						
 				
-		
+func die_and_recover():
+	dead = true
+	animated_sprite.play("death")
+	await get_tree().create_timer(3.0).timeout
+	is_idling = false
+	animated_sprite.play("run")
+	clicks = 0
+	dead = false
+	
+	
+	
+				
