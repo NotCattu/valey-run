@@ -14,6 +14,7 @@ var clicks = 0
 var dead = false
 var press_pos = Vector2i.ZERO
 
+
 func _ready():
 	screen_size = Vector2(DisplayServer.screen_get_size())
 	animated_sprite.play("run")
@@ -22,8 +23,14 @@ func _ready():
 	
 	
 func _physics_process(delta: float) -> void:
-	if dead:
+	if dead or hurt:
 		return
+	if is_dragging:
+		animated_sprite.play("fly")
+	elif is_idling:
+		animated_sprite.play("Idle")
+	else:
+		animated_sprite.play("run")
 	if is_dragging:
 		var mouse_pos = Vector2(DisplayServer.mouse_get_position())
 		var new_win_pos = mouse_pos - drag_offset
@@ -85,9 +92,8 @@ func _on_area_input(_viewport, event, _shape_idx):
 				is_dragging = false
 				$Label.hide()
 				if Vector2(DisplayServer.mouse_get_position() - press_pos).length() < 5:
-					clicks += 1
-					if clicks > 5 and not dead:
-						die_and_recover()
+					pet_clicked()
+							
 						
 				
 func die_and_recover():
@@ -98,6 +104,43 @@ func die_and_recover():
 	animated_sprite.play("run")
 	clicks = 0
 	dead = false
+var taps = 0
+var hurt = false
+var last_click = 0
+
+func pet_clicked():
+	if dead:
+		return
+	var now = Time.get_ticks_msec()
+	var is_double = now - last_click < 300
+	last_click = now
+	
+	if is_double:
+		last_click = 0
+		clicks = max(clicks - 1,0)
+		attack()
+	else:
+		clicks += 1
+		if clicks > 5:
+			die_and_recover()
+		else:
+			take_hit()
+	
+func take_hit():
+	hurt = true
+	animated_sprite.play("take hit")
+	await animated_sprite.animation_finished
+	hurt = false
+	
+func attack():
+	hurt = true
+	animated_sprite.play(["attack 1", "attack 2"].pick_random())
+	await animated_sprite.animation_finished
+	hurt = false
+	
+					
+			
+		
 	
 	
 	

@@ -266,7 +266,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jq2sk")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack 1",
 "speed": 9.0
 }, {
@@ -295,9 +295,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4lmeg")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack 2",
-"speed": 7.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -398,9 +398,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rqtf5")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"take hit",
-"speed": 5.0
+"speed": 5.5
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
@@ -417,7 +417,7 @@ script = ExtResource("1_kek77")
 position = Vector2(89.00001, 104)
 scale = Vector2(0.8990001, 0.8790001)
 sprite_frames = SubResource("SpriteFrames_1vm84")
-animation = &"death"
+animation = &"run"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1805676781]
 
