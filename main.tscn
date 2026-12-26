@@ -407,6 +407,7 @@ animations = [{
 size = Vector2(200, 200)
 
 [sub_resource type="SystemFont" id="SystemFont_4c57u"]
+font_names = PackedStringArray("Kristen ITC")
 
 [sub_resource type="LabelSettings" id="LabelSettings_kek77"]
 font = SubResource("SystemFont_4c57u")
@@ -417,11 +418,11 @@ font_color = Color(1, 0, 0.038866997, 1)
 script = ExtResource("1_kek77")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2112128443]
-position = Vector2(89.00001, 104)
+position = Vector2(88, 96.99997)
 scale = Vector2(0.8990001, 0.8790001)
 sprite_frames = SubResource("SpriteFrames_1vm84")
 animation = &"fall"
-frame_progress = 0.11856513
+frame_progress = 0.533746
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1805676781]
 

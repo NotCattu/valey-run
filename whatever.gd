@@ -13,6 +13,8 @@ var drag_offset = Vector2()
 var clicks = 0
 var dead = false
 var press_pos = Vector2i.ZERO
+var last_mouse_x := 0
+
 
 
 func _ready():
@@ -26,12 +28,20 @@ func _physics_process(delta: float) -> void:
 	if dead or hurt:
 		return
 	if is_dragging:
+		var mouse_x = DisplayServer.mouse_get_position().x
+		if mouse_x > last_mouse_x:
+			animated_sprite.flip_h = false
+		elif mouse_x < last_mouse_x:
+			animated_sprite.flip_h = true
+		last_mouse_x = mouse_x
+		
 		var mouse_y = DisplayServer.mouse_get_position().y
 		if mouse_y < last_mouse_y:
 			animated_sprite.play("fly")
 		elif mouse_y > last_mouse_y:
 			animated_sprite.play("fall")
 		last_mouse_y = mouse_y
+		
 	elif is_idling:
 		animated_sprite.play("Idle")
 	else:
@@ -40,6 +50,8 @@ func _physics_process(delta: float) -> void:
 		var mouse_pos = Vector2(DisplayServer.mouse_get_position())
 		var new_win_pos = mouse_pos - drag_offset
 		DisplayServer.window_set_position(Vector2i(new_win_pos))
+		return DisplayServer.window_set_position(Vector2i(new_win_pos))
+	
 		
 	if is_idling:
 		idle_timer -= delta
@@ -150,8 +162,10 @@ func attack():
 	await animated_sprite.animation_finished
 	hurt = false
 	
-					
-			
+	
+	
+		
+		
 		
 	
 	
